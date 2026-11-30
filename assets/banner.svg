@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="200" viewBox="0 0 900 200" role="img" aria-label="Responding to RFPs banner">
+  <rect width="900" height="200" fill="#10243a"/>
+  <rect x="0" y="176" width="900" height="24" fill="#1f6f8b"/>
+  <text x="40" y="84" font-family="Georgia, serif" font-size="44" fill="#ffffff">Responding to RFPs</text>
+  <text x="40" y="124" font-family="Arial, sans-serif" font-size="20" fill="#bfe3ee">Grounded drafts from an approved library. Gaps go to SMEs.</text>
+  <text x="40" y="196" font-family="Arial, sans-serif" font-size="13" fill="#ffffff">Sales / Presales - draft only - no invented claims</text>
+</svg>

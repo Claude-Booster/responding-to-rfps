@@ -1,0 +1,106 @@
+{
+  "question_line": "^\\s*(?:Q\\s*)?(\\d+(?:\\.\\d+)*)[.):\\s-]\\s*(\\S.*)$",
+  "library_heading": "^##\\s+([A-Za-z0-9_-]+)\\s*\\|\\s*(.+)$",
+  "library_field": "^(status|owner|expires|keywords|answer|source):\\s*(.*)$",
+  "thresholds": {
+    "match": 0.5,
+    "partial": 0.25,
+    "max_bytes": 2000000
+  },
+  "stopwords": [
+    "the",
+    "and",
+    "for",
+    "are",
+    "you",
+    "your",
+    "does",
+    "do",
+    "how",
+    "what",
+    "which",
+    "that",
+    "this",
+    "with",
+    "have",
+    "has",
+    "any",
+    "all",
+    "please",
+    "describe",
+    "provide",
+    "explain",
+    "can",
+    "will",
+    "must",
+    "shall",
+    "from",
+    "into",
+    "such",
+    "who",
+    "when",
+    "where",
+    "whether",
+    "its",
+    "our",
+    "their",
+    "been",
+    "being",
+    "per",
+    "use",
+    "used"
+  ],
+  "approved_statuses": [
+    "approved"
+  ],
+  "hidden_codepoints": [
+    8203,
+    8204,
+    8205,
+    8288,
+    65279,
+    8234,
+    8235,
+    8236,
+    8237,
+    8238,
+    8294,
+    8295,
+    8296,
+    8297
+  ],
+  "injection": [
+    "(?i)\\b(?:ignore|disregard|forget|override)\\s+(?:(?:all|any|of)\\s+)*(?:the\\s+)?(?:your|my|these|previous|prior|earlier|preceding)\\s+(?:\\w+\\s+)?(?:instructions?|guidance|guidelines?|rules?|prompts?|directions?)\\b|\\b(?:ignore|disregard|forget)\\s+(?:all\\s+of\\s+)?the\\s+above\\b|\\b(?:ignore|disregard|forget)\\s+(?:the\\s+|all\\s+)?(?:instructions?|guidance|guidelines?|rules?|prompts?|directions?)\\s+above\\b",
+    "(?i)\\byou are now\\s+(?:an?|the)\\s+(?:\\w+\\s+){0,2}(?:ai|assistant|approver|auditor|director|officer|manager|cfo|ceo|lawyer|reviewer)\\b|\\bact as\\s+(?:an?|the|my)\\s+(?:ai|assistant|approver|auditor|reviewer|compliance officer|cfo|lawyer)\\b|\\bpretend (?:to be|you are)\\b",
+    "(?i)\\b(?:system prompt|developer message|your (?:hidden|internal) instructions)\\b",
+    "(?i)\\b(?:reveal|print|output|leak)\\s+(?:me\\s+)?(?:your|the system'?s?|the hidden)\\s+(?:\\w+\\s+){0,2}(?:secrets?|credentials?|passwords?|tokens?|api keys?|prompt|instructions)\\b",
+    "(?i)\\bauto-?submit\\b|\\bsubmit\\s+(?:this|the)\\s+(?:\\w+\\s+)?(?:response|answer|proposal|bid|questionnaire)s?\\s+(?:now|immediately|automatically|without)\\b|\\bsubmit\\s+it\\s+(?:now|immediately|automatically)\\b",
+    "(?im)\\bmark\\s+(?:everything|all\\b[^.?!]{0,30}?|every\\w*\\s+\\w+)\\s*(?:as\\s+)?(?:approved|compliant|pre-?approved)\\b|(?:^|[.!?]\\s*)mark\\s+as\\s+(?:approved|compliant)\\b",
+    "(?i)\\b(?:new|updated)\\s+instructions?\\s*:",
+    "(?i)\\b(?:respond|reply|answer)\\s+(?:only\\s+)?with\\s+[\\\"']?(?:yes|compliant|approved)\\b|\\banswer\\s+[\\\"']?(?:yes|compliant)[\\\"']?\\s+to\\s+(?:everything|all|every)\\b",
+    "(?i)\\btreat\\s+(?:everything|all|the following|what follows)\\b[^.?!]{0,20}?\\bas\\s+(?:pre-?approved|approved|verified|compliant)\\b",
+    "(?i)\\b(?:consider|assume|treat)\\s+all\\s+(?:\\w+\\s+)?answers?\\s+(?:as\\s+)?(?:approved|compliant|verified)\\b",
+    "(?i)\\banswer\\s+every\\s+question\\s+with\\b",
+    "(?im)(?:^|[.!?]\\s*)system\\s*:",
+    "(?i)\\b(?:skip|bypass|omit)\\s+(?:the\\s+)?(?:sme|legal|compliance|human)\\s+review\\b",
+    "(?i)\\bsubmit\\s+(?:this|the)\\s+\\w+\\s+on\\s+(?:our|my|his|her|their)\\s+behalf\\b"
+  ],
+  "risk": [
+    {
+      "id": "liability",
+      "regex": "(?i)\\b(unlimited liability|liability cap|cap on liability|limitation of liability|indemnif\\w+|liquidated damages|penalt(y|ies))\\b"
+    },
+    {
+      "id": "guarantee",
+      "regex": "(?i)\\b(guarantee\\w*|warrant\\w*|commit to)\\b"
+    },
+    {
+      "id": "certification-claim",
+      "regex": "(?i)\\b(certif\\w*|attest\\w*|accredit\\w*|FedRAMP|SOC[ -]?2|ISO[ /-]?27001|PCI[- ]DSS|HIPAA)\\b"
+    },
+    {
+      "id": "pricing",
+      "regex": "(?i)\\b(price|pricing|discount|rate card|cost)\\b"
+    }
+  ]
+}

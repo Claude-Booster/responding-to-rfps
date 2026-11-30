@@ -1,0 +1,8 @@
+RFP 2026-117 Security Questionnaire (synthetic)
+
+1. Is customer data encrypted at rest? Describe the encryption standard and storage.
+2. Describe your incident response process and breach notification timeline in hours.
+3. What is your disaster recovery and business continuity plan, including RTO and RPO?
+4. Do you perform background screening checks on employees?
+5. Do you hold FedRAMP authorization for the proposed hosting platform?
+6. Provide pricing and discount for a three year term.

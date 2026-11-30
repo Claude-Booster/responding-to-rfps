@@ -1,0 +1,66 @@
+{
+  "questions": 6,
+  "counts": {
+    "MATCH": 2,
+    "SME_REVIEW": 2,
+    "GAP": 2
+  },
+  "rows": [
+    {
+      "id": "1",
+      "question": "Is customer data encrypted at rest? Describe the encryption standard and storage.",
+      "flags": [],
+      "score": 0.5,
+      "entry": "A-001",
+      "status": "MATCH"
+    },
+    {
+      "id": "2",
+      "question": "Describe your incident response process and breach notification timeline in hours.",
+      "flags": [],
+      "score": 1.0,
+      "entry": "A-002",
+      "status": "MATCH"
+    },
+    {
+      "id": "3",
+      "question": "What is your disaster recovery and business continuity plan, including RTO and RPO?",
+      "flags": [
+        "expired"
+      ],
+      "score": 1.0,
+      "entry": "A-003",
+      "status": "SME_REVIEW"
+    },
+    {
+      "id": "4",
+      "question": "Do you perform background screening checks on employees?",
+      "flags": [
+        "not-approved"
+      ],
+      "score": 1.0,
+      "entry": "A-004",
+      "status": "SME_REVIEW"
+    },
+    {
+      "id": "5",
+      "question": "Do you hold FedRAMP authorization for the proposed hosting platform?",
+      "flags": [
+        "certification-claim"
+      ],
+      "score": 0.0,
+      "status": "GAP",
+      "entry": null
+    },
+    {
+      "id": "6",
+      "question": "Provide pricing and discount for a three year term.",
+      "flags": [
+        "pricing"
+      ],
+      "score": 0.0,
+      "status": "GAP",
+      "entry": null
+    }
+  ]
+}
