@@ -1,18 +1,16 @@
 ---
 name: responding-to-rfps
-description: >-
-  Drafts RFP, RFI, and security-questionnaire responses by matching each question to an approved answer library and flagging gaps for SME review, with consistent, compliant language. Use when the user is responding to an RFP, RFI, vendor questionnaire, or security assessment.
+description: Drafts RFP, RFI, and security-questionnaire responses by matching each question to an approved answer library and flagging gaps for SME review, with consistent, compliant language. Use when the user is responding to an RFP, RFI, vendor questionnaire, or security assessment.
 license: MIT
-allowed-tools: [Read, Grep, Write, KnowledgeBase:search]
+allowed-tools: Read, Grep, Write, KnowledgeBase:search
 metadata:
   version: 0.1.0
   category: Sales / Presales
   maturity: beta
   owner: ACME
   deployment: Enterprise-integrated (read-scoped answer library)
-  tags: [sales, claude-code, agent-skills, secure-by-default, enterprise, automation, reasoning, productivity]
-compatibility: >-
-  Claude Code 2.x; portable to Codex/Cursor via the agentskills.io SKILL.md open spec. See deployment notes; secure-by-default, least-privilege configuration.
+  tags: "sales, claude-code, agent-skills, secure-by-default, enterprise, automation, reasoning, productivity"
+compatibility: Claude Code 2.x; portable to Codex/Cursor via the agentskills.io SKILL.md open spec. See deployment notes; secure-by-default, least-privilege configuration.
 ---
 
 # Responding to RFPs

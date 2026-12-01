@@ -11,6 +11,9 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# Hardening files are repository tooling, not part of the skill (see the submission set).
+# Matched by top-level name only.
+REPO_INFRA = {".git", ".githooks", ".github", ".gitignore", "CLAUDE.md"}
 FIX = ROOT / "tests" / "fixtures"
 sys.path.insert(0, str(ROOT / "scripts"))
 import rfp_match as rm  # noqa: E402
@@ -21,7 +24,7 @@ LIB = (FIX / "library.md").read_text(encoding="utf-8")
 QS = (FIX / "questions.txt").read_text(encoding="utf-8")
 
 ZW = chr(0x200B)
-ALLOWED_TOOLS = "[Read, Grep, Write, KnowledgeBase:search]"
+ALLOWED_TOOLS = "Read, Grep, Write, KnowledgeBase:search"
 # Forbidden literals are assembled from fragments so this file stays clean.
 FORBIDDEN = ["cu" + "rl | " + "s" + "h", "cu" + "rl | " + "ba" + "sh", "." + "env", "." + "mcp" + ".json"]
 HIDDEN = [chr(c) for c in (0x200B, 0x200C, 0x200D, 0x2060, 0xFEFF, 0x202A, 0x202B,
@@ -394,14 +397,14 @@ class Frontmatter(unittest.TestCase):
             self.assertNotIn(bad, m.group(1))
 
     def test_description(self):
-        m = re.search(r"description: >-\n((?:  .*\n)+)", self.fm)
+        m = re.search(r"(?m)^description: (.+)$", self.fm)
         desc = " ".join(m.group(1).split())
         self.assertLessEqual(len(desc), 1024)
         self.assertNotRegex(desc, r"[<>]")
         self.assertIn("Use when", desc)
 
     def test_allowed_tools_and_owner(self):
-        self.assertIn("allowed-tools: " + ALLOWED_TOOLS, self.fm)
+        self.assertRegex(self.fm, r"(?m)^allowed-tools: " + re.escape(ALLOWED_TOOLS) + r"$")
         self.assertIn("owner: ACME", self.fm)
         self.assertNotIn("TODO", self.fm)
 
@@ -425,6 +428,8 @@ class Frontmatter(unittest.TestCase):
 class Hygiene(unittest.TestCase):
     def files(self):
         for p in ROOT.rglob("*"):
+            if p.relative_to(ROOT).parts[0] in REPO_INFRA:
+                continue
             if p.is_file() and "__pycache__" not in p.parts and p.suffix != ".pyc":
                 yield p
 
